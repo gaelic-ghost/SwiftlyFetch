@@ -2,6 +2,9 @@ import RAGCore
 @testable import RAGKit
 import XCTest
 
+// Keep the Core Data-backed semantic index coverage on XCTest. These tests exercise
+// framework-heavy persistence paths, and XCTest has been the stable runner for this
+// repository's Core Data lanes after Swift Testing exposed executor-assumption issues.
 final class CoreDataVectorIndexTests: XCTestCase {
     func testCoreDataVectorIndexPersistsChunksAcrossReopen() async throws {
         let storeURL = temporaryStoreURL()
