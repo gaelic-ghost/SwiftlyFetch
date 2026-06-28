@@ -63,7 +63,7 @@ public init(
 Then add a default in-memory constructor for tests and examples:
 
 ```swift
-public static func `default`() async throws -> SwiftlyFetchLibrary
+public static func `default`() -> SwiftlyFetchLibrary
 ```
 
 On macOS, add a persistent constructor after the injected path is proven:

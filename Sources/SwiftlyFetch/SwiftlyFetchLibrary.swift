@@ -22,8 +22,8 @@ public actor SwiftlyFetchLibrary {
         self.documentMapper = documentMapper
     }
 
-    public static func `default`() async throws -> SwiftlyFetchLibrary {
-        try await SwiftlyFetchLibrary(
+    public static func `default`() -> SwiftlyFetchLibrary {
+        SwiftlyFetchLibrary(
             fetchLibrary: .default(),
             knowledgeBase: .hashingDefault(),
             retryStore: InMemorySwiftlyFetchSemanticRetryStore()

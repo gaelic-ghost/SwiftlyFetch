@@ -891,7 +891,7 @@ struct KnowledgeBaseRetrievalTests {
 
     @Test("KnowledgeBase hashingDefault uses heading-aware markdown chunking by default")
     func knowledgeBaseHashingDefaultPrefersMarkdownAwareChunking() async throws {
-        let knowledgeBase = try await KnowledgeBase.hashingDefault(dimension: 32)
+        let knowledgeBase = KnowledgeBase.hashingDefault(dimension: 32)
 
         try await knowledgeBase.addDocument(
             Document(

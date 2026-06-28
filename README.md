@@ -58,7 +58,7 @@ import FetchCore
 import RAGCore
 import SwiftlyFetch
 
-let library = try await SwiftlyFetchLibrary.default()
+let library = SwiftlyFetchLibrary.default()
 
 try await library.addDocument(
     FetchDocumentRecord(
@@ -81,7 +81,7 @@ For lower-level semantic retrieval, import `RAGCore` and `RAGKit` directly:
 import RAGCore
 import RAGKit
 
-let kb = try await KnowledgeBase.hashingDefault()
+let kb = KnowledgeBase.hashingDefault()
 
 try await kb.addDocument(
     Document(
@@ -113,7 +113,7 @@ import FetchCore
 import RAGCore
 import SwiftlyFetch
 
-let library = try await SwiftlyFetchLibrary.default()
+let library = SwiftlyFetchLibrary.default()
 
 let mutation = try await library.addDocument(
     FetchDocumentRecord(
@@ -142,7 +142,7 @@ For semantic retrieval, use `KnowledgeBase` from `RAGKit`:
 import RAGCore
 import RAGKit
 
-let localKB = try await KnowledgeBase.hashingDefault()
+let localKB = KnowledgeBase.hashingDefault()
 let appleKB = try await KnowledgeBase.naturalLanguageDefault(languageHint: "en")
 let semanticStore = FileManager.default
     .temporaryDirectory
@@ -205,9 +205,10 @@ Current defaults:
 - plain text uses paragraph chunking
 - markdown uses parser-backed heading-aware chunking
 - markdown link destinations stay out of chunk text by default, but `HeadingAwareMarkdownChunker(linkDestinationMetadataMode: .include)` can record raw destinations in chunk metadata when downstream indexing or fetch-oriented work needs them
-- `hashingDefault()` gives a deterministic local path for tests and examples
-- `naturalLanguageDefault()` uses the Apple Natural Language backend on supported platforms
+- `hashingDefault()` gives a synchronous deterministic local path for tests and examples
+- `naturalLanguageDefault()` uses the Apple Natural Language backend on supported platforms and remains throwing because backend setup can fail
 - `persistentHashingDefault(configuration:dimension:)` and `persistentNaturalLanguageDefault(configuration:languageHint:)` use the same retrieval defaults with a Core Data-backed semantic vector index
+- `SwiftlyFetchLibrary.default()` is synchronous and non-throwing because it uses deterministic in-memory defaults; persistent constructors remain async and throwing
 - metadata filtering supports explicit exclusions, ordered comparisons for `int`, `double`, and `date`, plus case-insensitive `startsWith` and `endsWith` string matching
 - markdown list items keep heading and immediate lead-in context in chunk text, and also carry structured chunk metadata for list kind, lead-in, ordinal, and heading path
 - markdown block quotes stay secondary by default, but are promoted into the primary retrieval stream when they make up more than one third of the document's chunkable block structure
