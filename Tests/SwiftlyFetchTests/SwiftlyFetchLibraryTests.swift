@@ -11,7 +11,7 @@ import Testing
 struct SwiftlyFetchLibraryTests {
     @Test("Default facade ingests one document into conventional and semantic search")
     func defaultFacadeIngestsOneDocumentIntoBothSearchModes() async throws {
-        let library = try await SwiftlyFetchLibrary.default()
+        let library = SwiftlyFetchLibrary.default()
         let record = FetchDocumentRecord(
             id: "doc-apple",
             title: "Apple Guide",
@@ -82,9 +82,9 @@ struct SwiftlyFetchLibraryTests {
                 reason: "Test retry"
             )
         )
-        let library = try SwiftlyFetchLibrary(
+        let library = SwiftlyFetchLibrary(
             fetchLibrary: fetchLibrary,
-            knowledgeBase: await KnowledgeBase.hashingDefault(),
+            knowledgeBase: KnowledgeBase.hashingDefault(),
             retryStore: retryStore
         )
 
@@ -132,9 +132,9 @@ struct SwiftlyFetchLibraryTests {
                 nextRetryAt: Date().addingTimeInterval(-60)
             )
         )
-        let library = try SwiftlyFetchLibrary(
+        let library = SwiftlyFetchLibrary(
             fetchLibrary: fetchLibrary,
-            knowledgeBase: await KnowledgeBase.hashingDefault(),
+            knowledgeBase: KnowledgeBase.hashingDefault(),
             retryStore: retryStore
         )
 
@@ -262,9 +262,9 @@ struct SwiftlyFetchLibraryTests {
                 reason: "Test retry"
             )
         )
-        let library = try SwiftlyFetchLibrary(
+        let library = SwiftlyFetchLibrary(
             fetchLibrary: FetchKitLibrary(),
-            knowledgeBase: await KnowledgeBase.hashingDefault(),
+            knowledgeBase: KnowledgeBase.hashingDefault(),
             retryStore: retryStore
         )
 
@@ -397,7 +397,7 @@ struct SwiftlyFetchLibraryTests {
 }
 
 private func indexedFixtureLibrary() async throws -> SwiftlyFetchLibrary {
-    let library = try await SwiftlyFetchLibrary.default()
+    let library = SwiftlyFetchLibrary.default()
 
     for record in GutenbergMiniCorpus.records + TinyStoriesMiniCorpus.records {
         try await library.addDocument(record)

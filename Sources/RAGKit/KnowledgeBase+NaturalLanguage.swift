@@ -1,7 +1,7 @@
 import RAGCore
 
 public extension KnowledgeBase {
-    static func hashingDefault(dimension: Int = 64) async throws -> KnowledgeBase {
+    static func hashingDefault(dimension: Int = 64) -> KnowledgeBase {
         KnowledgeBase(
             chunker: DefaultChunker(),
             embedder: HashingEmbedder(dimension: dimension),

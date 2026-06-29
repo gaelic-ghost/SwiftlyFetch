@@ -3,6 +3,9 @@ import Foundation
 import XCTest
 @testable import FetchKit
 
+// Keep the Core Data-backed document-store coverage on XCTest. These tests exercise
+// framework-heavy persistence paths, and XCTest has been the stable runner for this
+// repository's Core Data lanes after Swift Testing exposed executor-assumption issues.
 final class CoreDataFetchDocumentStoreTests: XCTestCase {
     func testCoreDataFetchDocumentStoreRoundTripsRecord() async throws {
         let store = try await CoreDataFetchDocumentStore()
