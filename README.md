@@ -11,6 +11,10 @@ Apple-first local search and semantic retrieval for Swift apps.
 - [Release Notes](#release-notes)
 - [License](#license)
 
+## Status
+
+SwiftlyFetch is now shelved indefinitely, along with other simultaneous projects made sustainable by cheap, automated assistance which I can no longer afford. Should the economy and job market ever improve, I'll pick this back up.
+
 ## Overview
 
 SwiftlyFetch is a Swift package family for apps that need to index local documents, search them, and assemble useful retrieval context without sending the job to a remote service. The current package is early, but useful: it ships semantic retrieval through `RAGCore` and `RAGKit`, conventional search through `FetchCore` and `FetchKit`, and the first umbrella `SwiftlyFetch` facade for one-corpus ingestion.
