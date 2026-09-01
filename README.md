@@ -13,11 +13,11 @@ Apple-first local search and semantic retrieval for Swift apps.
 
 ## Status
 
-SwiftlyFetch is now shelved indefinitely, along with other simultaneous projects made sustainable by cheap, automated assistance which I can no longer afford. Should the economy and job market ever improve, I'll pick this back up.
+SwiftlyFetch is on hold until the dust settles around Apple's OS 27 stuff, such as the Spotlight and App Intents architecture improvements. I'm looking at diving back into it in late 2026 or early 2027, idk. I make no money off of any of these personal projects, and the industry has spent the past couple years falling apart, so it's hard to find the motivation anymore...
 
 ## Overview
 
-SwiftlyFetch is a Swift package family for apps that need to index local documents, search them, and assemble useful retrieval context without sending the job to a remote service. The current package is early, but useful: it ships semantic retrieval through `RAGCore` and `RAGKit`, conventional search through `FetchCore` and `FetchKit`, and the first umbrella `SwiftlyFetch` facade for one-corpus ingestion.
+SwiftlyFetch is a search tool. It's specifically a semantic and full-text search tool that handles fast indexing for you as well. It's for apps that need to index local documents, search them, and assemble useful retrieval context without sending the job to a remote service. It's still early days, but we have semantic retrieval through `RAGCore` and `RAGKit`, conventional search through `FetchCore` and `FetchKit`, and the first umbrella `SwiftlyFetch` facade for corpus ingestion.
 
 Use SwiftlyFetch when you want:
 
@@ -29,7 +29,7 @@ Use SwiftlyFetch when you want:
 - conventional document search with title/body evidence, query-aware snippets, and a macOS SearchKit-backed index path
 - one package family that keeps retrieval, indexing, and context assembly separate from chat, generation, agents, and remote-provider workflows
 
-The package family is intentionally split by job:
+There's an intentional split by job:
 
 - `RAGCore` defines semantic retrieval vocabulary.
 - `RAGKit` provides the default semantic retrieval implementation and `KnowledgeBase` actor.
